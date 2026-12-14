@@ -3,63 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sistema de Control de Rescate y Adopción Animal">
-  <title>Inicio | Rescate y Adopción Animal</title>
+  <meta name="description" content="UI Kit del Sistema de Control de Rescate y Adopción Animal">
+  <title>UI Kit | Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <img src="assets/img/logo.svg" alt="Logo del refugio de rescate animal" width="64" height="64">
-    <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-    <nav aria-label="Menú principal">
-      <ul>
-        <li><a href="index.html" aria-current="page">Inicio</a></li>
-        <li><a href="reportar.html">Reportar rescate</a></li>
-        <li><a href="rescates.html">Rescates registrados</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="container">
+      <h1>UI Kit del Sistema de Rescate y Adopción Animal</h1>
+      <p>Componentes reutilizables en CSS3 puro: botones, formularios, tarjetas y badges.</p>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Bienvenida</h2>
-      <p>Este sistema permite reportar el ingreso de animales rescatados (perros, gatos y fauna silvestre), asignar voluntarios o veterinarios encargados y seguir el estado de cada caso.</p>
-      <p><a href="reportar.html">Reportar un nuevo rescate</a> o <a href="rescates.html">consultar los casos registrados</a>.</p>
+  <main class="container">
+
+    <!-- BOTONES -->
+    <section class="section" aria-labelledby="t-botones">
+      <h2 id="t-botones">Botones</h2>
+      <p>Usa Tab para ver el estado de foco y pasa el cursor para ver el estado hover.</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary">Registrar rescate</button>
+        <button type="button" class="btn btn-secondary">Ver detalles</button>
+        <button type="button" class="btn btn-danger">Eliminar caso</button>
+        <button type="button" class="btn btn-primary btn-outline">Contorno</button>
+        <button type="button" class="btn btn-primary" disabled>Deshabilitado</button>
+      </div>
     </section>
 
-    <section>
-      <h2>Resumen del refugio</h2>
-      <article>
-        <h3>Casos rescatados</h3>
-        <p>Animales que acaban de ingresar y esperan atención.</p>
-      </article>
-      <article>
-        <h3>Casos en tratamiento</h3>
-        <p>Animales que reciben atención veterinaria.</p>
-      </article>
-      <article>
-        <h3>Casos en adopción</h3>
-        <p>Animales recuperados que buscan un hogar.</p>
-      </article>
-      <article>
-        <h3>Casos adoptados</h3>
-        <p>Animales que ya encontraron una familia.</p>
-      </article>
+    <!-- FORMULARIOS -->
+    <section class="section" aria-labelledby="t-form">
+      <h2 id="t-form">Formularios</h2>
+      <form class="panel" action="#" method="get">
+        <div class="form-group">
+          <label class="form-label" for="nombre">Nombre provisional del animal</label>
+          <input class="form-control" type="text" id="nombre" name="nombre"
+                 placeholder="Ej.: Perro herido en la vía" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="categoria">Categoría</label>
+          <select class="form-control" id="categoria" name="categoria" required>
+            <option value="">Seleccione una categoría</option>
+            <option value="perros">Perros</option>
+            <option value="gatos">Gatos</option>
+            <option value="fauna-silvestre">Fauna silvestre</option>
+          </select>
+        </div>
+        <div class="row">
+          <button type="submit" class="btn btn-primary">Guardar</button>
+          <button type="reset" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
     </section>
 
-    <section>
-      <h2>Estados de un caso</h2>
-      <ol>
-        <li>Rescatado</li>
-        <li>En Tratamiento</li>
-        <li>En Adopción</li>
-        <li>Adoptado</li>
-      </ol>
+    <!-- TARJETAS Y BADGES -->
+    <section class="section" aria-labelledby="t-cards">
+      <h2 id="t-cards">Tarjetas con badges</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">R-001 Perro herido en la vía</h3>
+            <span class="badge badge-alta">Alta</span>
+          </div>
+          <p class="card-meta">Perros · Ingreso: 2026-10-20</p>
+          <p class="card-body">Presenta una herida en la pata trasera. Recibe atención veterinaria.</p>
+          <div class="card-footer">
+            <span class="badge badge-estado">En tratamiento</span>
+            <button type="button" class="btn btn-secondary">Ver caso</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">R-002 Gatita abandonada</h3>
+            <span class="badge badge-media">Media</span>
+          </div>
+          <p class="card-meta">Gatos · Ingreso: 2026-10-21</p>
+          <p class="card-body">Encontrada en un parque, se encuentra estable y espera valoración.</p>
+          <div class="card-footer">
+            <span class="badge badge-estado">Rescatado</span>
+            <button type="button" class="btn btn-secondary">Ver caso</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">R-005 Gato callejero recuperado</h3>
+            <span class="badge badge-baja">Baja</span>
+          </div>
+          <p class="card-meta">Gatos · Ingreso: 2026-10-10</p>
+          <p class="card-body">Totalmente recuperado y listo para encontrar una familia.</p>
+          <div class="card-footer">
+            <span class="badge badge-adoptado">Adoptado</span>
+            <button type="button" class="btn btn-primary">Adoptar</button>
+          </div>
+        </article>
+
+      </div>
     </section>
+
   </main>
 
-  <footer>
-    <p>Contacto: refugio@ejemplo.ec | Tel.: 099 000 0000</p>
-    <p>&copy; 2026 Nataly Ariana Roman Guerrero. Universidad Técnica de Manabí. Todos los derechos reservados.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nataly Ariana Roman Guerrero. Universidad Técnica de Manabí.</p>
+    </div>
   </footer>
 </body>
 </html>
