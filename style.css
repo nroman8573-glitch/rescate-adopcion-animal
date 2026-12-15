@@ -87,7 +87,7 @@ p  { margin: 0 0 var(--space-2); max-width: 70ch; }
 .btn-secondary { --btn-bg: var(--color-secondary); --btn-bg-hover: var(--color-secondary-dark); }
 .btn-danger    { --btn-bg: var(--color-error);     --btn-bg-hover: var(--color-error-dark); }
 
-/* Variante con solo borde */
+ /* Variante con solo borde */
 .btn-outline {
   color: var(--color-primary);
   background: transparent;
@@ -211,4 +211,243 @@ p  { margin: 0 0 var(--space-2); max-width: 70ch; }
 @media (max-width: 30rem) {
   .btn { width: 100%; text-align: center; }
   .card-footer .btn { flex: 1; }
+}
+
+/* =========================================================
+   8. LAYOUT RESPONSIVE (Actividad 6)
+   Enfoque mobile-first: los estilos base son para móvil y las
+   media queries agregan columnas en tablet (40rem = 640px) y
+   escritorio (64rem = 1024px).
+   Técnicas: Flexbox (header, nav, pasos, footer) y CSS Grid
+   (tarjetas y formulario). Solo se usa en las páginas con
+   <body class="app">, así index.html (demo) no cambia.
+   ========================================================= */
+
+/* ---------- 8.1 Estructura de la página (Flexbox) ---------- */
+/* El footer queda siempre al final aunque haya poco contenido */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+.app main { flex: 1; padding-block: var(--space-3); }
+.app main a { color: var(--color-primary); }
+
+.block { margin-bottom: var(--space-4); }
+.block:last-child { margin-bottom: 0; }
+.section-title { margin-bottom: var(--space-2); }
+.panel-full { max-width: none; }
+
+/* ---------- 8.2 Encabezado y navegación (Flexbox) ---------- */
+.header-inner { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.brand { display: flex; align-items: center; gap: var(--space-2); }
+.brand img {
+  flex-shrink: 0;
+  padding: 4px;
+  background: #fff;
+  border-radius: 50%;
+}
+.brand h1 { margin: 0; font-size: clamp(1.1rem, 4.5vw, 1.75rem); }
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-list li { flex: 1 1 auto; }
+
+.nav-link {
+  display: block;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius);
+  transition: background-color 0.2s;
+}
+.nav-link:hover { background: rgba(255, 255, 255, 0.28); }
+.nav-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.nav-link[aria-current="page"] { color: var(--color-primary-dark); background: #fff; }
+
+/* ---------- 8.3 Dashboard: tarjetas (Grid) y pasos (Flexbox) ---------- */
+.grid-resumen,
+.grid-categorias {
+  display: grid;
+  grid-template-columns: 1fr; /* móvil: 1 columna */
+  gap: var(--space-2);
+}
+
+.stat {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  counter-increment: paso;
+}
+.steps li::before {
+  content: counter(paso);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-primary);
+  border-radius: 50%;
+}
+
+/* ---------- 8.4 Formulario de reporte (Grid) ---------- */
+.form-panel {
+  max-width: 50rem;
+  margin-inline: auto;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.form-panel fieldset {
+  min-width: 0;
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.form-panel legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 0 var(--space-2); }
+
+.radio-group { display: flex; flex-direction: column; gap: var(--space-1); }
+.radio { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.radio input { width: 1.15rem; height: 1.15rem; accent-color: var(--color-primary); }
+
+textarea.form-control { min-height: 8rem; resize: vertical; }
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+
+/* ---------- 8.5 Tabla de rescates ---------- */
+.table-wrap {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla caption {
+  padding: var(--space-2);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  text-align: left;
+}
+.tabla th,
+.tabla td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-top: 1px solid var(--color-border);
+}
+.tabla thead th { color: #fff; background: var(--color-primary); border-top: 0; }
+.tabla tbody tr:nth-child(even) { background: var(--color-bg); }
+.tabla tbody tr:hover { background: #e4efe8; }
+
+/* ---------- 8.6 Footer (Flexbox) ---------- */
+.footer-inner { display: flex; flex-direction: column; gap: 0.25rem; }
+.footer-inner p { margin: 0; max-width: none; }
+
+/* ---------- 8.7 MÓVIL (menos de 640px): la tabla pasa a tarjetas ---------- */
+@media (max-width: 39.99rem) {
+    .tabla caption { display: block; }
+  /* El encabezado se oculta solo visualmente: los lectores de pantalla lo siguen leyendo */
+  .tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tabla,
+  .tabla tbody,
+  .tabla tr,
+  .tabla th,
+  .tabla td { display: block; }
+
+  .tabla tbody tr { padding: var(--space-1) 0; border-top: 1px solid var(--color-border); }
+  .tabla tbody th {
+    border: 0;
+    font-size: var(--fs-lg);
+    color: var(--color-primary-dark);
+  }
+  .tabla td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.35rem 1rem;
+    text-align: right;
+    border-top: 0;
+  }
+  /* La etiqueta de cada dato sale del atributo data-label del HTML */
+  .tabla td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    text-align: left;
+    color: var(--color-muted);
+  }
+}
+
+/* ---------- 8.8 TABLET (640px o más) ---------- */
+@media (min-width: 40rem) {
+  .app main { padding-block: var(--space-4); }
+
+  .grid-resumen,
+  .grid-categorias { grid-template-columns: repeat(2, 1fr); }
+
+  .form-grid { grid-template-columns: repeat(2, 1fr); }
+  .radio-group { flex-direction: row; gap: var(--space-3); }
+
+  .steps { flex-direction: row; flex-wrap: wrap; }
+  .steps li { flex: 1 1 12rem; }
+
+  .footer-inner { flex-direction: row; justify-content: space-between; }
+}
+
+/* ---------- 8.9 ESCRITORIO (1024px o más) ---------- */
+@media (min-width: 64rem) {
+  .header-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+  
+  .nav-list { flex-wrap: nowrap; }
+  .nav-link { white-space: nowrap; }
+  .nav-list li { flex: 0 0 auto; }
+  .grid-resumen { grid-template-columns: repeat(4, 1fr); }
+  .grid-categorias { grid-template-columns: repeat(3, 1fr); }
+
+  .steps li { flex: 1; }
+  .form-panel { padding: var(--space-4); }
 }
