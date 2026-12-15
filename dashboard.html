@@ -5,50 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sistema de Control de Rescate y Adopción Animal">
   <title>Inicio | Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header>
-    <img src="assets/img/logo.svg" alt="Logo del refugio de rescate animal" width="64" height="64">
-    <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-    <nav aria-label="Menú principal">
-      <ul>
-        <li><a href="index.html" aria-current="page">Inicio</a></li>
-        <li><a href="reportar.html">Reportar rescate</a></li>
-        <li><a href="rescates.html">Rescates registrados</a></li>
-      </ul>
-    </nav>
+<body class="app">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/img/logo.svg" alt="Logo del refugio de rescate animal" width="64" height="64">
+        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+      </div>
+      <nav aria-label="Menú principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="dashboard.html" aria-current="page">Inicio</a></li>
+          <li><a class="nav-link" href="reportar.html">Reportar rescate</a></li>
+          <li><a class="nav-link" href="rescates.html">Rescates registrados</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
+  <main class="container">
+    <section class="block panel panel-full">
       <h2>Bienvenida</h2>
       <p>Este sistema permite reportar el ingreso de animales rescatados (perros, gatos y fauna silvestre), asignar voluntarios o veterinarios encargados y seguir el estado de cada caso.</p>
       <p><a href="reportar.html">Reportar un nuevo rescate</a> o <a href="rescates.html">consultar los casos registrados</a>.</p>
     </section>
 
-    <section>
-      <h2>Resumen del refugio</h2>
-      <article>
-        <h3>Casos rescatados</h3>
-        <p>Animales que acaban de ingresar y esperan atención.</p>
-      </article>
-      <article>
-        <h3>Casos en tratamiento</h3>
-        <p>Animales que reciben atención veterinaria.</p>
-      </article>
-      <article>
-        <h3>Casos en adopción</h3>
-        <p>Animales recuperados que buscan un hogar.</p>
-      </article>
-      <article>
-        <h3>Casos adoptados</h3>
-        <p>Animales que ya encontraron una familia.</p>
-      </article>
+    <section class="block">
+      <h2 class="section-title">Resumen del refugio</h2>
+      <div class="grid-resumen">
+        <article class="card">
+          <h3 class="card-title">Casos rescatados</h3>
+          <p class="stat">2</p>
+          <p class="card-body">Animales que acaban de ingresar y esperan atención.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Casos en tratamiento</h3>
+          <p class="stat">1</p>
+          <p class="card-body">Animales que reciben atención veterinaria.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Casos en adopción</h3>
+          <p class="stat">1</p>
+          <p class="card-body">Animales recuperados que buscan un hogar.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Casos adoptados</h3>
+          <p class="stat">1</p>
+          <p class="card-body">Animales que ya encontraron una familia.</p>
+        </article>
+      </div>
     </section>
 
-    <section>
-      <h2>Estados de un caso</h2>
-      <ol>
+    <section class="block">
+      <h2 class="section-title">Estados de un caso</h2>
+      <ol class="steps">
         <li>Rescatado</li>
         <li>En Tratamiento</li>
         <li>En Adopción</li>
@@ -57,9 +68,11 @@
     </section>
   </main>
 
-  <footer>
-    <p>Contacto: refugio@ejemplo.ec | Tel.: 099 000 0000</p>
-    <p>&copy; 2026 Nataly Ariana Roman Guerrero. Universidad Técnica de Manabí. Todos los derechos reservados.</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Contacto: refugio@ejemplo.ec | Tel.: 099 000 0000</p>
+      <p>&copy; 2026 Nataly Ariana Roman Guerrero. Universidad Técnica de Manabí. Todos los derechos reservados.</p>
+    </div>
   </footer>
 </body>
 </html>
